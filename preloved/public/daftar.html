@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Daftar — preloved</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body class="auth-page">
+    <header class="top">
+      <div class="topbar">
+        <a href="index.html" class="logo"><span class="heart">❤</span> preloved</a>
+      </div>
+    </header>
+
+    <main class="form-wrap">
+      <div class="form-card">
+        <h1>Daftar</h1>
+        <p class="form-sub">Buat akun untuk mulai beli dan jual.</p>
+
+        <form id="register-form" action="/api/register" method="post" novalidate>
+          <div class="form-alert" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="username">Username</label>
+            <input
+              id="username"
+              name="username"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="20"
+              required
+              aria-describedby="username-error"
+            />
+            <small class="field-error" id="username-error"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              maxlength="254"
+              required
+              aria-describedby="email-error"
+            />
+            <small class="field-error" id="email-error"></small>
+          </div>
+
+          <div class="field">
+            <label for="password">Kata sandi</label>
+            <div class="password-box">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="new-password"
+                maxlength="128"
+                required
+                aria-describedby="password-hint password-error"
+              />
+              <button type="button" class="toggle-password" data-target="password">
+                Lihat
+              </button>
+            </div>
+            <small class="field-hint" id="password-hint">Minimal 8 karakter.</small>
+            <small class="field-error" id="password-error"></small>
+          </div>
+
+          <div class="field">
+            <label for="confirm">Ulangi kata sandi</label>
+            <div class="password-box">
+              <input
+                id="confirm"
+                name="confirm"
+                type="password"
+                autocomplete="new-password"
+                maxlength="128"
+                required
+                aria-describedby="confirm-error"
+              />
+              <button type="button" class="toggle-password" data-target="confirm">
+                Lihat
+              </button>
+            </div>
+            <small class="field-error" id="confirm-error"></small>
+          </div>
+
+          <button type="submit" class="btn-primary">Buat akun</button>
+        </form>
+
+        <p class="form-switch">
+          Sudah punya akun? <a href="login.html">Log in</a>
+        </p>
+      </div>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

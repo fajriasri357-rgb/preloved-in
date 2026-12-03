@@ -1,0 +1,259 @@
+/* Gaya untuk fitur berjualan. Memakai variabel warna dari style.css. */
+[hidden] {
+  display: none !important;
+}
+
+/* foto asli pada kartu di halaman utama */
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.page {
+  min-height: 100vh;
+}
+.page-main {
+  padding-top: 32px;
+  padding-bottom: 56px;
+}
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.page-head h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.notice {
+  color: var(--ink-soft);
+}
+
+.btn-solid,
+.btn-secondary {
+  display: inline-block;
+  padding: 9px 16px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-solid {
+  background: var(--ink);
+  color: var(--card);
+  border: 1px solid var(--ink);
+}
+.btn-secondary {
+  background: none;
+  color: var(--ink);
+  border: 1px solid var(--stone);
+}
+.btn-secondary.danger {
+  color: var(--red);
+  border-color: var(--red);
+}
+.btn-solid:hover,
+.btn-secondary:hover {
+  opacity: 0.75;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--red);
+  color: var(--red);
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+.badge.available {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+/* ---------- form jual ---------- */
+.form-card.wide {
+  max-width: 560px;
+}
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+.field textarea {
+  resize: vertical;
+}
+.field select:focus-visible,
+.field textarea:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--red);
+}
+.photo-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.photo-list:not(:empty) {
+  margin-bottom: 10px;
+}
+.photo-list li {
+  position: relative;
+}
+.photo-list img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+}
+.photo-list button {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---------- detail barang ---------- */
+.detail {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 36px;
+  align-items: start;
+}
+.detail-photo {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: contain;
+  background: var(--cream);
+  border-radius: 12px;
+  display: block;
+}
+.detail-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+.detail-thumbs button {
+  width: 72px;
+  height: 72px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: none;
+  cursor: pointer;
+}
+.detail-thumbs img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.detail-info {
+  overflow-wrap: anywhere;
+}
+.detail-info h1 {
+  margin: 8px 0;
+  font-size: 1.5rem;
+}
+.detail-price {
+  margin: 0 0 20px;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.detail-info dl {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 8px 12px;
+  margin: 0 0 20px;
+  font-size: 0.9rem;
+}
+.detail-info dt {
+  color: var(--ink-soft);
+}
+.detail-info dd {
+  margin: 0;
+}
+.detail-text {
+  white-space: pre-line;
+  line-height: 1.55;
+  font-size: 0.92rem;
+}
+
+/* ---------- barang saya ---------- */
+.my-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.my-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--line);
+}
+.my-item img {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+.my-info {
+  flex: 1;
+  min-width: 160px;
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  font-size: 0.9rem;
+  overflow-wrap: anywhere;
+}
+.my-title {
+  font-weight: 700;
+}
+
+@media (max-width: 700px) {
+  .detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 480px) {
+  .field-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

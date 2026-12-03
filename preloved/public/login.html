@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Log in — preloved</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+  </head>
+  <body class="auth-page">
+    <header class="top">
+      <div class="topbar">
+        <a href="index.html" class="logo"><span class="heart">❤</span> preloved</a>
+      </div>
+    </header>
+
+    <main class="form-wrap">
+      <div class="form-card">
+        <h1>Log in</h1>
+        <p class="form-sub">Selamat datang kembali di preloved.</p>
+
+        <form id="login-form" action="/api/login" method="post" novalidate>
+          <div class="form-alert" role="alert" hidden></div>
+
+          <div class="field">
+            <label for="identifier">Email atau username</label>
+            <input
+              id="identifier"
+              name="identifier"
+              type="text"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              required
+              aria-describedby="identifier-error"
+            />
+            <small class="field-error" id="identifier-error"></small>
+          </div>
+
+          <div class="field">
+            <label for="password">Kata sandi</label>
+            <div class="password-box">
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                required
+                aria-describedby="password-error"
+              />
+              <button type="button" class="toggle-password" data-target="password">
+                Lihat
+              </button>
+            </div>
+            <small class="field-error" id="password-error"></small>
+          </div>
+
+          <button type="submit" class="btn-primary">Log in</button>
+        </form>
+
+        <p class="form-switch">
+          Belum punya akun? <a href="daftar.html">Daftar</a>
+        </p>
+      </div>
+    </main>
+
+    <script src="auth.js"></script>
+  </body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>preloved — Beli Preloved, Jual yang nggak dipakai</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="auth.css" />
+    <link rel="stylesheet" href="jual.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="topbar">
+        <div class="logo"><span class="heart">❤</span> preloved</div>
+        <div class="search">🔍 <span>Nike</span></div>
+        <div class="auth" id="header-auth">
+          <a href="login.html">Log in</a>
+          <a href="daftar.html" class="btn-dark">Daftar</a>
+        </div>
+      </div>
+      <nav class="cats wrap">
+        <a href="#">Wanita</a><a href="#">Pria</a><a href="#">Branded</a
+        ><a href="#">Anak</a><a href="#">Hiburan</a><a href="#">Sale</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="wrap hero-inner">
+        <div>
+          <h1>Beli Preloved, Jual yang nggak dipakai</h1>
+          <div class="hero-ctas">
+            <button class="btn-dark" id="sell-button">Mulai berjualan →</button>
+            <button class="btn-outline">Cara kerjanya</button>
+          </div>
+          <div class="trustrow">
+            <div class="avatars"><span></span><span></span><span></span></div>
+            <span><strong>600rb+ pengguna</strong> sudah percaya preloved</span>
+          </div>
+        </div>
+        <div class="hero-photos">
+          <div class="pcard">
+            <span class="tag">Diskon</span><span class="price">Rp 80.000</span>
+          </div>
+          <div class="pcard">
+            <span class="tag">Bisa nego ✓</span
+            ><span class="price">Y2K Hidden gems</span>
+          </div>
+          <div class="pcard"></div>
+        </div>
+      </div>
+      <div class="guarantee wrap">
+        <span>🛡️ Belanja aman dengan <a href="#">Garansi Preloved</a></span>
+        <span>⚡ Sistem pembayaran &amp; pengiriman otomatis</span>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <h2 class="sec">Baru ditambahkan</h2>
+      <div class="grid" id="grid"></div>
+      <div class="more"><button>Lihat lebih banyak</button></div>
+
+      <h2 class="sec">Rekomendasi seller</h2>
+      <div class="sellers" id="sellers"></div>
+
+      <h2 class="sec">Koleksi pilihan</h2>
+      <div class="collections" id="collections"></div>
+
+      <div class="trust">
+        <h2>Aman dan terlindungi</h2>
+        <p>
+          Komunitas jual beli aman dan seru, tempat pembeli dan penjual berbagi
+          review asli yang terverifikasi.
+        </p>
+        <div class="reviews" id="reviews"></div>
+      </div>
+    </div>
+
+    <footer>© 2026 preloved · mockup tampilan, bukan situs asli</footer>
+
+    <script>
+      const products = [
+        ["Japanese brand", "Baik", "Rp 159.000", 65],
+        ["Japanese brand", "M · Sangat baik", "Rp 115.000", 53],
+        ["Quiksilver", "Baik", "Rp 135.000", 55],
+        ["IF SIX WAS NINE", "S · Sangat baik", "Rp 88.000", 60],
+        ["Polo Ralph Lauren", "XS · Baik", "Rp 199.000", 44],
+        ["Levi's", "M · Sangat baik", "Rp 165.000", 26],
+        ["Uniqlo", "S · Baik", "Rp 140.000", 25],
+        ["Burberry", "Baik", "Rp 200.000", 9],
+        ["Umbro", "L · Sangat baik", "Rp 165.000", 17],
+        ["Descente", "M · Sangat baik", "Rp 279.000", 11],
+      ];
+      document.getElementById("grid").innerHTML = products
+        .map(
+          (p) => `
+ <div class="card"><div class="thumb"><span class="like">♡ ${p[3]}</span></div>
+ <div class="meta"><div class="brand">${p[0]}</div><div class="cond">${p[1]}</div><div class="price">${p[2]}</div></div></div>`,
+        )
+        .join("");
+
+      const sellers = [
+        ["363trex", 5],
+        ["singsots", 5],
+        ["TOKOFINS", 5],
+        ["barangogut", 4],
+      ];
+      document.getElementById("sellers").innerHTML = sellers
+        .map(
+          (s) => `
+ <div class="seller"><div class="photos"><div></div><div></div></div>
+ <div class="who"><div class="av"></div><div><div class="name">${s[0]}</div><div class="stars">${"★".repeat(s[1])}${"☆".repeat(5 - s[1])}</div></div></div></div>`,
+        )
+        .join("");
+
+      const colls = ["Reworked", "Y2K 2000s Core", "Grunge Gothic"];
+      document.getElementById("collections").innerHTML = colls
+        .map(
+          (c) => `<div class="coll"><div class="art"></div><p>${c}</p></div>`,
+        )
+        .join("");
+
+      const reviews = [
+        [
+          "mini4300",
+          "Celana nya bagus bgtt nge pas, penjual ramah respon nya cepat",
+          5,
+        ],
+        [
+          "whimsywardrobe",
+          "Barang sesuai foto & deskripsi, seller fast respond juga mantapsss",
+          5,
+        ],
+        [
+          "jinju",
+          "Bagus banget dan lucu, real pict, tas nya sukaa. Makasih ya min",
+          5,
+        ],
+        [
+          "water7981",
+          "Trusted, barangnya masih bagus, seller ramah dan masih bisa nego",
+          5,
+        ],
+        ["Cleo0", "Sesuai foto dan sangat cantik, kakaknya juga baik", 5],
+        ["farah", "Bagus banget, prosesnya juga cepat, rekomended", 5],
+      ];
+      document.getElementById("reviews").innerHTML = reviews
+        .map(
+          (r) => `
+ <div class="review"><div class="who"><div class="av"></div><div><div class="name">${r[0]}</div><div class="role">Pembeli</div></div></div>
+ <div class="stars">${"★".repeat(r[2])}</div><div class="txt">${r[1]}</div></div>`,
+        )
+        .join("");
+    </script>
+    <script src="auth.js"></script>
+    <script src="produk.js"></script>
+  </body>
+</html>

@@ -1,0 +1,156 @@
+/* Tambahan untuk login & daftar. Memakai variabel warna dari style.css. */
+
+/* header berlatar gelap: teks dibuat terang agar terbaca di kedua tema */
+header.top .logo,
+header.top .auth {
+  color: #fff;
+}
+header.top .auth .btn-dark {
+  background: #fff;
+  color: #1a1a1a;
+}
+@media (max-width: 600px) {
+  header.top .auth {
+    flex-wrap: wrap;
+  }
+  /* sapaan disembunyikan agar header tidak terlalu tinggi di ponsel */
+  header.top .auth .user-name {
+    display: none;
+  }
+}
+/* teks tombol "Mulai berjualan" tidak terlihat di mode terang */
+.hero-ctas .btn-dark {
+  color: var(--card);
+}
+.auth .user-name {
+  font-weight: 600;
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.auth-page {
+  min-height: 100vh;
+  background: var(--cream);
+}
+.form-wrap {
+  padding: 48px 16px;
+}
+.form-card {
+  max-width: 400px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 32px 28px;
+}
+.form-card h1 {
+  margin: 0 0 6px;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+.form-sub {
+  margin: 0 0 24px;
+  color: var(--ink-soft);
+  font-size: 0.92rem;
+}
+.field {
+  margin-bottom: 16px;
+}
+.field label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+.field input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16px: mencegah zoom otomatis di iPhone */
+}
+.field input:focus-visible,
+.form-card button:focus-visible,
+.form-switch a:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.field input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+.password-box {
+  position: relative;
+}
+.password-box input {
+  padding-right: 90px;
+}
+.toggle-password {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 8px;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.field-hint,
+.field-error {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.78rem;
+}
+.field-hint {
+  color: var(--ink-soft);
+}
+.field-error {
+  color: var(--red);
+}
+.field-error:empty {
+  display: none;
+}
+.form-alert {
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  font-size: 0.85rem;
+}
+.btn-primary {
+  width: 100%;
+  margin-top: 8px;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--card);
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+.btn-primary:hover {
+  opacity: 0.85;
+}
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+.form-switch {
+  text-align: center;
+  margin: 20px 0 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+}
+.form-switch a {
+  color: var(--blue);
+  text-decoration: underline;
+}
