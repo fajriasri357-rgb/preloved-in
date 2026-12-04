@@ -6,6 +6,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const { promisify } = require("node:util");
 const productRoutes = require("./products");
+const orderRoutes = require("./orders");
 
 const scrypt = promisify(crypto.scrypt);
 
@@ -305,6 +306,15 @@ const routes = [
     db,
     saveDb,
     uploadDir: UPLOAD_DIR,
+    currentUser,
+    readJson,
+    sendJson,
+    allow,
+    HttpError,
+  }),
+  ...orderRoutes({
+    db,
+    saveDb,
     currentUser,
     readJson,
     sendJson,

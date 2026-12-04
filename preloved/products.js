@@ -44,6 +44,15 @@ module.exports = function productRoutes({
     return product;
   }
 
+  // Apakah barang punya pesanan? activeOnly: hanya yang belum selesai/batal.
+  function hasOrders(product, activeOnly = false) {
+    return (db.orders || []).some(
+      (o) =>
+        o.productId === product.id &&
+        (!activeOnly || !["selesai", "dibatalkan"].includes(o.status)),
+    );
+  }
+
   // Bentuk data yang dikirim ke browser (tanpa email penjual).
   function publicProduct(product, viewer) {
     const { sellerId, photos, ...rest } = product;
@@ -230,6 +239,13 @@ module.exports = function productRoutes({
     if (!STATUSES.includes(body.status)) {
       throw new HttpError(400, "Status tidak valid.");
     }
+    // Barang yang sedang dipesan dikembalikan oleh pembatalan pesanan.
+    if (body.status === "tersedia" && hasOrders(product, true)) {
+      throw new HttpError(
+        409,
+        "Barang ini punya pesanan yang masih berjalan.",
+      );
+    }
     product.status = body.status;
     saveDb();
     sendJson(res, 200, { product: publicProduct(product, user) });
@@ -238,6 +254,12 @@ module.exports = function productRoutes({
   function remove(req, res, id) {
     const user = requireUser(req);
     const product = findOwnProduct(id, user);
+    if (hasOrders(product)) {
+      throw new HttpError(
+        409,
+        "Barang ini punya riwayat pesanan, tidak bisa dihapus.",
+      );
+    }
     db.products.splice(db.products.indexOf(product), 1);
     saveDb();
     removePhotos(product.photos);
